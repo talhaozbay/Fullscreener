@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Tam Sayfa Ekran Görüntüsü",
+  "version": "1.1.0",
+  "description": "İç kaydırma alanları olan sayfaların (Deepnote, Jupyter, Notion vb.) tamamının ekran görüntüsünü alır.",
+  "permissions": [
+    "debugger",
+    "downloads",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Ekran görüntüsü al (Alt+Shift+S)",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Ekran görüntüsü menüsünü aç"
+    }
+  }
+}

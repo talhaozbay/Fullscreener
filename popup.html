@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f3f5f8;
+    --surface-hover: #e8effd;
+    --ink: #172033;
+    --muted: #5b6475;
+    --line: #d5dae3;
+    --accent: #2563eb;
+    --sheet: #ffffff;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1d23;
+      --surface: #23272f;
+      --surface-hover: #2a3550;
+      --ink: #e7eaf0;
+      --muted: #9aa3b2;
+      --line: #3a404c;
+      --accent: #7aa7ff;
+      --sheet: #2e333d;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    width: 300px;
+    padding: 14px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .option {
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0 0 8px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .option:hover { background: var(--surface-hover); }
+  .option:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .option:disabled { opacity: .45; cursor: not-allowed; }
+  .option strong { display: block; font-weight: 600; }
+  .option span.desc { display: block; color: var(--muted); font-size: 12px; }
+  kbd {
+    min-width: 20px;
+    padding: 1px 6px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+  }
+  svg { display: block; }
+  svg .sheet { fill: var(--sheet); stroke: var(--accent); stroke-width: 1.5; }
+  svg .text { stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; }
+  .note {
+    margin: 4px 2px 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .note.error { color: #dc2626; }
+  @media (prefers-color-scheme: dark) { .note.error { color: #f87171; } }
+</style>
+</head>
+<body>
+  <h1>Ekran görüntüsü al</h1>
+
+  <button class="option" data-mode="single" autofocus>
+    <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true">
+      <rect class="sheet" x="9" y="1" width="16" height="38" rx="2"/>
+      <path class="text" d="M13 7h8M13 12h6M13 17h8M13 22h5M13 27h8M13 32h6"/>
+    </svg>
+    <span>
+      <strong>Tek uzun görüntü</strong>
+      <span class="desc">Sayfanın tamamı tek PNG dosyası</span>
+    </span>
+    <kbd>1</kbd>
+  </button>
+
+  <button class="option" data-mode="pages">
+    <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true">
+      <rect class="sheet" x="11" y="1" width="20" height="16" rx="2"/>
+      <rect class="sheet" x="7" y="12" width="20" height="16" rx="2"/>
+      <rect class="sheet" x="3" y="23" width="20" height="16" rx="2"/>
+      <path class="text" d="M7 29h12M7 33h8"/>
+    </svg>
+    <span>
+      <strong>Sayfa sayfa (ZIP)</strong>
+      <span class="desc">Ekran boyunda parçalar, PDF’e çevirmek için</span>
+    </span>
+    <kbd>2</kbd>
+  </button>
+
+  <p class="note" id="note">Kayıt bitince dosya İndirilenler klasörüne iner.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
